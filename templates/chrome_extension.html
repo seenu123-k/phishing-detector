@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chrome Extension | AI Phishing Detector</title>
+
+<style>
+/* ================= GLOBAL ================= */
+body{
+    margin:0;
+    font-family:"Segoe UI",Arial,sans-serif;
+    background:#0f172a;
+    color:#e5e7eb;
+}
+
+/* ================= TOP BAR ================= */
+.topbar{
+    height:60px;
+    background:#020617;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 25px;
+    box-shadow:0 4px 20px rgba(0,0,0,.6);
+    position:fixed;
+    width:100%;
+    top:0;
+    z-index:1000;
+}
+.topbar-left{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+.menu-btn{
+    font-size:26px;
+    cursor:pointer;
+}
+.topbar h1{
+    font-size:20px;
+    font-weight:600;
+}
+.logout-top{
+    background:#ef4444;
+    color:white;
+    padding:8px 18px;
+    border-radius:10px;
+    text-decoration:none;
+    font-weight:600;
+    margin-right:40px;
+}
+.logout-top:hover{background:#dc2626}
+
+/* ================= SIDEBAR ================= */
+.sidebar{
+    position:fixed;
+    top:60px;
+    left:0;
+    width:260px;
+    height:calc(100vh - 60px);
+    background:#020617;
+    border-right:1px solid #1e293b;
+    padding:20px;
+    transform:translateX(-100%);
+    transition:.35s ease;
+    z-index:999;
+}
+.sidebar.show{transform:translateX(0)}
+.sidebar a{
+    display:block;
+    padding:12px;
+    margin-bottom:8px;
+    color:#e5e7eb;
+    text-decoration:none;
+    border-radius:8px;
+}
+.sidebar a:hover{background:#1e293b}
+.sidebar .logout{
+    color:#f87171;
+    margin-top:30px;
+}
+
+/* ================= MAIN CONTENT ================= */
+.content{
+    padding:100px 40px 40px;
+    max-width:1600px;
+    margin:auto;
+}
+
+/* ================= HEADER CARD ================= */
+.header-card{
+    background:#020617;
+    border-radius:20px;
+    padding:40px;
+    display:flex;
+    align-items:center;
+    gap:25px;
+    box-shadow:0 20px 60px rgba(0,0,0,.7);
+}
+.header-card img{
+    width:90px;
+}
+.header-card h2{
+    font-size:32px;
+    margin:0;
+}
+.header-card p{
+    color:#94a3b8;
+    margin-top:6px;
+}
+
+/* ================= STEP CARD ================= */
+.step-card{
+    background:#020617;
+    border-radius:20px;
+    padding:35px;
+    margin-top:35px;
+    box-shadow:0 20px 60px rgba(0,0,0,.7);
+}
+.step-card h3{
+    font-size:22px;
+    color:#38bdf8;
+}
+.step-card p,li{
+    font-size:17px;
+    line-height:1.8;
+}
+
+/* ================= IMAGE FULL SIZE ================= */
+.big-shot{
+    width:100%;
+    max-width:100%;
+    margin-top:25px;
+    border-radius:18px;
+    border:2px solid #1e293b;
+    box-shadow:0 20px 70px rgba(0,0,0,.9);
+}
+
+/* ================= COPY BUTTON ================= */
+.copy-btn{
+    background:#3b82f6;
+    border:none;
+    padding:14px 22px;
+    border-radius:12px;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    margin-top:20px;
+}
+.copy-btn:hover{background:#2563eb}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:900px){
+    .header-card{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+    <div class="topbar-left">
+        <span class="menu-btn" onclick="toggleMenu()">☰</span>
+        <h1>🛡 AI Phishing Detector</h1>
+    </div>
+    <a href="/logout" class="logout-top">Logout</a>
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+    <a href="/dashboard">🏠 Home</a>
+    <a href="/module2">🧩 Chrome Extension</a>
+    <a href="/explainable-detection">🧠 Explainable AI</a>
+    <a href="/automation_manual">⚙ Automation & Manual</a>
+    <a href="/model-performance">📊 Model Performance</a>
+    <a href="/logs">📄 User & URL Logs</a>
+    <a href="/system-status">🖥 System Status</a>
+    <a href="/logout" class="logout">🚪 Logout</a>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="content">
+
+<!-- HEADER -->
+<div class="header-card">
+    <img src="{{ url_for('static', filename='images/download-removebg-preview.png') }}">
+    <div>
+        <h2>Chrome Extension</h2>
+        <p>Real-time AI powered phishing detection directly inside your browser</p>
+    </div>
+</div>
+
+<!-- STEP 1 -->
+<div class="step-card">
+<h3>Step 1: Open Chrome Extensions Page</h3>
+<p>Open Google Chrome and enter the following URL:</p>
+<p><b>chrome://extensions/</b></p>
+<img src="{{ url_for('static', filename='images/screenshot (1).png') }}" class="big-shot">
+</div>
+
+<!-- STEP 2 -->
+<div class="step-card">
+<h3>Step 2: Enable Developer Mode</h3>
+<p>Turn ON <b>Developer Mode</b> from top-right corner.</p>
+<img src="{{ url_for('static', filename='images/screenshot (2).png') }}" class="big-shot">
+</div>
+
+<!-- STEP 3 -->
+<div class="step-card">
+<h3>Step 3: Load Unpacked Extension</h3>
+<p>Click <b>Load unpacked</b> button.</p>
+<img src="{{ url_for('static', filename='images/screenshot (3).png') }}" class="big-shot">
+</div>
+
+<!-- STEP 4 -->
+<div class="step-card">
+<h3>Step 4: Select Extension Folder</h3>
+<ul>
+<li>manifest.json</li>
+<li>background.js</li>
+<li>content.js</li>
+<li>popup.html</li>
+</ul>
+<img src="{{ url_for('static', filename='images/screenshot (4).png') }}" class="big-shot">
+</div>
+
+<!-- STEP 5 -->
+<div class="step-card">
+<h3>Step 5: Extension Loaded Successfully</h3>
+<p>AI Phishing Detector extension card appears.</p>
+<img src="{{ url_for('static', filename='images/screenshot (5).png') }}" class="big-shot">
+</div>
+
+<!-- STEP 6 -->
+<div class="step-card">
+<h3>Step 6: Automatic Detection</h3>
+<ul>
+<li>Legitimate → Green badge</li>
+<li>Phishing → Red warning banner + notification</li>
+</ul>
+
+<p><b>Open Chrome Extensions Page Quickly:</b></p>
+<button class="copy-btn" onclick="copyLink()">📋 Copy chrome://extensions/</button>
+</div>
+
+</div>
+
+<script>
+function toggleMenu(){
+    document.getElementById("sidebar").classList.toggle("show");
+}
+function copyLink(){
+    navigator.clipboard.writeText("chrome://extensions/");
+    alert("Link copied! Paste it in Chrome address bar.");
+}
+</script>
+
+</body>
+</html>

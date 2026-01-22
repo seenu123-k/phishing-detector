@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User & URL Logs</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #0f172a;
+            color: #e5e7eb;
+            padding-top: 70px;
+        }
+
+        /* ===== TOP HEADER ===== */
+        .top-header{
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: #020617;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 22px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.7);
+            z-index: 1000;
+        }
+
+        .left-head{
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .menu-icon{
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .app-title{
+            font-size: 18px;
+            font-weight: 700;
+            color: #e5e7eb;
+        }
+
+        .logout-btn{
+            color: #f87171;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* ===== SIDE MENU ===== */
+        .side-menu{
+            position: fixed;
+            top: 60px;
+            left: -240px;
+            width: 240px;
+            height: 100%;
+            background: #020617;
+            transition: 0.3s ease;
+            z-index: 999;
+        }
+
+        .side-menu a{
+            display: block;
+            padding: 14px 20px;
+            color: #e5e7eb;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        .side-menu a:hover{
+            background: #0f172a;
+        }
+
+        .side-menu .logout{
+            color: #f87171;
+        }
+
+        /* ===== CONTENT ===== */
+        .container{
+            max-width: 1100px;
+            margin: auto;
+            padding: 30px;
+        }
+
+        .card{
+            background: #020617;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
+
+        h3{
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: #38bdf8;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 10px;
+            border-bottom: 1px solid #334155;
+            text-align: left;
+        }
+
+        th {
+            background: #020617;
+        }
+
+        .phishing {
+            background: rgba(239,68,68,0.15);
+            color: #fecaca;
+        }
+
+        .legit {
+            background: rgba(34,197,94,0.15);
+            color: #bbf7d0;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ===== HEADER ===== -->
+<div class="top-header">
+    <div class="left-head">
+        <span class="menu-icon" onclick="toggleMenu()">☰</span>
+        <span class="app-title">🛡 AI Phishing Detector</span>
+    </div>
+    <a href="/logout" class="logout-btn">Logout</a>
+</div>
+
+<!-- ===== SIDE MENU ===== -->
+<div class="side-menu" id="sideMenu">
+    <a href="/dashboard">🏠 Home</a>
+    <a href="/module2">🧩 Chrome Extension</a>
+    <a href="/explainable-detection">🔍 URL Detection</a>
+    <a href="/automation_manual">⚙ Automation & Manual</a>
+    <a href="/model-performance">📊 Model Performance</a>
+    <a href="/system-status">🖥 System Status</a>
+    <a href="/logs">📄 Logs</a>
+    <a href="/logout" class="logout">🚪 Logout</a>
+</div>
+
+<!-- ===== MAIN CONTENT ===== -->
+<div class="container">
+
+    <!-- USER LOGS -->
+    <div class="card">
+        <h3>👤 User Activity Logs</h3>
+        <table id="userTable">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <!-- URL LOGS -->
+    <div class="card">
+        <h3>🌐 URL Detection Logs</h3>
+        <table id="urlTable">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>URL</th>
+                    <th>Result</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+</div>
+
+<!-- ===== JS ===== -->
+<script>
+function toggleMenu(){
+    const menu = document.getElementById("sideMenu");
+    menu.style.left = (menu.style.left === "0px") ? "-240px" : "0px";
+}
+
+function loadUserLogs() {
+    fetch("/api/user-logs")
+        .then(res => res.json())
+        .then(data => {
+            const tbody = document.querySelector("#userTable tbody");
+            tbody.innerHTML = "";
+            data.forEach(u => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${u.id}</td>
+                        <td>${u.username}</td>
+                        <td>${u.email}</td>
+                    </tr>
+                `;
+            });
+        });
+}
+
+function loadUrlLogs() {
+    fetch("/api/url-logs")
+        .then(res => res.json())
+        .then(data => {
+            const tbody = document.querySelector("#urlTable tbody");
+            tbody.innerHTML = "";
+            data.forEach(u => {
+                const cls = u.result === "Phishing" ? "phishing" : "legit";
+                tbody.innerHTML += `
+                    <tr class="${cls}">
+                        <td>${u.id}</td>
+                        <td>${u.url}</td>
+                        <td>${u.result}</td>
+                    </tr>
+                `;
+            });
+        });
+}
+
+// 🔁 AUTO REFRESH
+setInterval(() => {
+    loadUserLogs();
+    loadUrlLogs();
+}, 3000);
+
+loadUserLogs();
+loadUrlLogs();
+</script>
+
+</body>
+</html>

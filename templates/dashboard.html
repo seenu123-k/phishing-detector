@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Phishing Detection Dashboard</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        /* ===== OVERLAY FIX ===== */
+        #overlay{
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.55);
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.3s;
+            z-index: 900;
+        }
+        #overlay.active{
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        body{
+            overflow-x: hidden;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+<div id="sidebar" class="sidebar">
+    <div class="sidebar-title">Modules</div>
+    <a href="/dashboard">🏠 Home</a>
+    <a href="/module2">🧩 Chrome Extension</a>
+    <a href="/explainable-detection">🧠 Explainable AI</a>
+    <a href="/automation_manual">⚙ Automation & Manual</a>
+    <a href="/model-performance">📊 Model Performance</a>
+    <a href="/logs">📄 Logs</a>
+    <a href="/system-status">🖥 System Status</a>
+
+    
+    <a href="/logout" class="logout-menu">🚪 Logout</a>
+</div>
+
+<!-- ===== OVERLAY (NEW – MUST) ===== -->
+<div id="overlay" onclick="closeMenu()"></div>
+
+<!-- ================= TOP BAR ================= -->
+<div class="topbar">
+    <div class="menu-icon" onclick="openMenu()">☰</div>
+    <div class="logo">🛡️ AI Phishing Detector</div>
+    <a href="/logout" class="logout-top">Logout</a>
+</div>
+
+<!-- ================= STATS CARDS ================= -->
+<div class="container">
+
+    <div class="card total">
+        <h3>Total URLs Checked</h3>
+        <p class="count">{{ total_urls }}</p>
+    </div>
+
+    <div class="card phishing">
+        <h3>Phishing Detected</h3>
+        <p class="count">{{ phishing_count }}</p>
+    </div>
+
+    <div class="card legit">
+        <h3>Legitimate URLs</h3>
+        <p class="count">{{ legit_count }}</p>
+    </div>
+
+    <div class="card users">
+        <h3>Registered Users</h3>
+        <p class="count">{{ users_count }}</p>
+    </div>
+
+</div>
+
+<!-- ================= CHARTS ================= -->
+<div class="charts-container">
+
+    <div class="chart-card">
+        <h3>Phishing vs Legitimate</h3>
+        <canvas id="pieChart"></canvas>
+    </div>
+
+    <div class="chart-card">
+        <h3>URL Check Overview</h3>
+        <canvas id="barChart"></canvas>
+    </div>
+
+</div>
+
+<!-- ================= JS ================= -->
+<script>
+function openMenu(){
+    document.getElementById("sidebar").classList.add("active");
+    document.getElementById("overlay").classList.add("active");
+}
+
+function closeMenu(){
+    document.getElementById("sidebar").classList.remove("active");
+    document.getElementById("overlay").classList.remove("active");
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const phishingCount = Number({{ phishing_count | tojson }});
+    const legitCount    = Number({{ legit_count | tojson }});
+    const totalUrls     = Number({{ total_urls | tojson }});
+
+    /* PIE */
+    new Chart(document.getElementById("pieChart"), {
+        type: "doughnut",
+        data: {
+            labels: ["Phishing", "Legitimate"],
+            datasets: [{
+                data: [phishingCount, legitCount],
+                backgroundColor: ["#ff4d4d", "#4dff88"]
+            }]
+        }
+    });
+
+    /* BAR */
+    new Chart(document.getElementById("barChart"), {
+        type: "bar",
+        data: {
+            labels: ["Total URLs", "Phishing", "Legitimate"],
+            datasets: [{
+                label: "URL Overview",
+                data: [totalUrls, phishingCount, legitCount],
+                backgroundColor: ["#4da6ff", "#ff4d4d", "#4dff88"]
+            }]
+        },
+        options: {
+            scales: {
+                y: { beginAtZero: true }
+            }
+        }
+    });
+
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Model Performance | AI Phishing Detector</title>
+
+<style>
+/* ===== BASE ===== */
+body{
+    margin:0;
+    font-family:"Segoe UI",sans-serif;
+    background:#0f172a;
+    color:#e5e7eb;
+}
+
+/* ===== TOP BAR ===== */
+.topbar{
+    position:fixed;
+    top:0; left:0; right:0;
+    height:64px;
+    background:linear-gradient(90deg,#020617,#020617,#020617);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 20px;
+    z-index:1000;
+    box-shadow:0 4px 20px rgba(0,0,0,0.6);
+}
+.top-left{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+.menu-btn{
+    font-size:24px;
+    cursor:pointer;
+}
+.title{
+    font-size:20px;
+    font-weight:600;
+}
+.logout-btn{
+    background:#ef4444;
+    border:none;
+    padding:8px 16px;
+    border-radius:8px;
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+}
+.logout-btn:hover{background:#dc2626}
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+    position:fixed;
+    top:64px;
+    left:-260px;
+    width:260px;
+    height:100%;
+    background:#020617;
+    padding:20px;
+    transition:.3s;
+    z-index:999;
+}
+.sidebar a{
+    display:block;
+    padding:12px;
+    margin-bottom:6px;
+    text-decoration:none;
+    color:#e5e7eb;
+    border-radius:8px;
+}
+.sidebar a:hover{background:#1e293b}
+.sidebar hr{border:1px solid #1e293b;margin:15px 0}
+
+/* ===== PAGE CONTENT ===== */
+.page-content{
+    padding-top:90px;
+    padding-bottom:50px;
+}
+.container{
+    max-width:1200px;
+    margin:auto;
+    padding:20px;
+}
+
+/* ===== CARDS ===== */
+.section{
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(14px);
+    border-radius:16px;
+    padding:30px;
+    margin-bottom:40px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.6);
+}
+h1{color:#38bdf8;margin-bottom:10px}
+h2{color:#22c55e;margin-top:0}
+h3{color:#facc15}
+
+/* ===== TABLE ===== */
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+}
+th,td{
+    border:1px solid #334155;
+    padding:12px;
+    text-align:center;
+}
+th{background:#020617;color:#38bdf8}
+td{background:#020617}
+
+/* ===== IMAGES ===== */
+.image-box{
+    margin-top:25px;
+    text-align:center;
+}
+.image-box img{
+    width:100%;
+    max-width:1100px;
+    border-radius:14px;
+    border:1px solid #334155;
+    box-shadow:0 10px 30px rgba(0,0,0,0.7);
+}
+
+/* ===== SCRIPT ===== */
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+    <div class="top-left">
+        <span class="menu-btn" onclick="toggleMenu()">☰</span>
+        <span class="title">🛡 AI Phishing Detector</span>
+    </div>
+    <button class="logout-btn" onclick="location.href='/logout'">Logout</button>
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+    <a href="/dashboard">🏠 Dashboard</a>
+    <a href="/module2">🧩 Chrome Extension</a>
+    <a href="/model-performance">📊 Model Performance</a>
+    <a href="/explainable-detection">🧠 Explainable AI</a>
+    <a href="/automation_manual">⚙️ Automation & Manual</a>
+    <a href="/logs">📝 User & URL Logs</a>
+    <a href="/system-status">🖥 System Status</a>
+    <hr>
+    <a href="/logout">🚪 Logout</a>
+</div>
+
+<!-- PAGE CONTENT -->
+<div class="page-content">
+<div class="container">
+
+<h1>Model Performance</h1>
+<p>Detailed evaluation of the AI-based phishing detection model</p>
+
+<!-- METRICS -->
+<div class="section">
+<h2>Overall Metrics</h2>
+<table>
+<tr><th>Metric</th><th>Train</th><th>Test</th></tr>
+<tr><td>Accuracy</td><td>97.2%</td><td>96.8%</td></tr>
+<tr><td>Precision</td><td>96.1%</td><td>95.7%</td></tr>
+<tr><td>Recall</td><td>96.8%</td><td>96.3%</td></tr>
+<tr><td>F1 Score</td><td>96.4%</td><td>96.0%</td></tr>
+</table>
+</div>
+
+<!-- ACCURACY -->
+<div class="section">
+<h2>Accuracy Comparison</h2>
+<div class="image-box">
+<img src="/static/images/accuracy_comparison.png">
+</div>
+</div>
+
+<!-- MODEL COMPARISON -->
+<div class="section">
+<h2>Model Comparison</h2>
+<div class="image-box">
+<img src="/static/images/model_comparison.png">
+</div>
+</div>
+
+<!-- CONFUSION MATRIX -->
+<div class="section">
+<h2>Confusion Matrix</h2>
+<div class="image-box">
+<img src="/static/images/confusion_matrix.png">
+</div>
+</div>
+
+<!-- FEATURE IMPORTANCE -->
+<div class="section">
+<h2>Feature Importance</h2>
+<div class="image-box">
+<img src="/static/images/feature_importance.png">
+</div>
+</div>
+
+<!-- PR & ROC -->
+<div class="section">
+<h2>Precision / Recall / F1-score</h2>
+<div class="image-box">
+<img src="/static/images/precision_recall_f1.png">
+</div>
+<div class="image-box">
+<h2>ROC Curve / AUC</h2>
+<img src="/static/images/roc_curve_auc (2).png">
+</div>
+</div>
+
+<!-- 🔥 PERFORMANCE BENCHMARKS -->
+<div class="section">
+<h2>Performance Benchmarks</h2>
+<table>
+<tr><th>Metric</th><th>Value</th></tr>
+<tr><td>API Response Time</td><td>&lt; 2 seconds</td></tr>
+<tr><td>Model Prediction Time</td><td>&lt; 1 second</td></tr>
+<tr><td>Chrome Extension Latency</td><td>&lt; 500 ms</td></tr>
+<tr><td>Memory Usage</td><td>200 – 300 MB</td></tr>
+<tr><td>CPU Usage (Idle)</td><td>&lt; 5%</td></tr>
+<tr><td>CPU Usage (Active)</td><td>15 – 25%</td></tr>
+<tr><td>Scalability</td><td>10k+ URLs / hour</td></tr>
+</table>
+</div>
+
+</div>
+</div>
+
+<script>
+function toggleMenu(){
+    const s=document.getElementById("sidebar");
+    s.style.left=(s.style.left==="0px")?"-260px":"0px";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Automation & Manual Detection | AI Phishing Detector</title>
+
+<style>
+/* ===== BASE ===== */
+body{
+    margin:0;
+    background:#0f172a;
+    color:#e5e7eb;
+    font-family:'Segoe UI',sans-serif;
+}
+
+/* ===== TOP BAR ===== */
+.topbar{
+    position:fixed;
+    top:0; left:0; right:0;
+    height:64px;
+    background:linear-gradient(90deg,#020617,#020617,#020617);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 20px;
+    z-index:1000;
+    box-shadow:0 4px 20px rgba(0,0,0,0.6);
+}
+.top-left{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+.menu-btn{
+    font-size:24px;
+    cursor:pointer;
+}
+.title{
+    font-size:20px;
+    font-weight:600;
+}
+.logout-btn{
+    background:#ef4444;
+    border:none;
+    padding:8px 16px;
+    border-radius:8px;
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+}
+.logout-btn:hover{background:#dc2626}
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+    position:fixed;
+    top:64px;
+    left:-260px;
+    width:260px;
+    height:100%;
+    background:#020617;
+    padding:20px;
+    transition:.3s;
+    z-index:999;
+}
+.sidebar a{
+    display:block;
+    padding:12px;
+    margin-bottom:6px;
+    text-decoration:none;
+    color:#e5e7eb;
+    border-radius:8px;
+}
+.sidebar a:hover{background:#1e293b}
+.sidebar hr{
+    border:1px solid #1e293b;
+    margin:15px 0;
+}
+
+/* ===== PAGE CONTENT ===== */
+.page-content{
+    padding-top:100px;
+    padding-bottom:50px;
+}
+
+/* ===== ORIGINAL STYLES (UNCHANGED) ===== */
+h1{
+    text-align:center;
+    margin-bottom:40px;
+    color:#38bdf8;
+}
+
+.step{
+    background:#020617;
+    border-left:6px solid #3b82f6;
+    border-radius:14px;
+    padding:25px;
+    margin:0 auto 35px;
+    max-width:1100px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.45);
+    transition:transform 0.3s ease;
+}
+.step:hover{transform:translateY(-6px)}
+
+.step h3{
+    color:#22c55e;
+    margin-bottom:10px;
+}
+.step p{
+    font-size:15px;
+    line-height:1.6;
+    color:#cbd5f5;
+}
+.step-image{
+    width:100%;
+    max-width:1050px;
+    margin-top:15px;
+    border-radius:12px;
+    border:1px solid #334155;
+    box-shadow:0 10px 25px rgba(0,0,0,0.5);
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+    <div class="top-left">
+        <span class="menu-btn" onclick="toggleMenu()">☰</span>
+        <span class="title">🛡 AI Phishing Detector</span>
+    </div>
+    <button class="logout-btn" onclick="location.href='/logout'">Logout</button>
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+    <a href="/dashboard">🏠 Home</a>
+    <a href="/module2">🧩 Chrome Extension</a>
+    <a href="/model-performance">📊 Model Performance</a>
+    <a href="/explainable-detection">🧠 Explainable AI</a>
+    <a href="/automation_manual">⚙️ Automation & Manual</a>
+    <a href="/logs">📝 User & URL Logs</a>
+    <a href="/system-status">🖥 System Status</a>
+    <hr>
+    <a href="/logout">🚪 Logout</a>
+</div>
+
+<!-- PAGE CONTENT -->
+<div class="page-content">
+
+<h1>Automation & Manual Detection</h1>
+
+<div class="step">
+    <h3>Automatic Red Warning Banner</h3>
+    <p>
+        When a high-risk phishing website is detected, a red warning banner is
+        automatically displayed on the webpage to alert the user instantly.
+    </p>
+    <img src="{{ url_for('static', filename='images/auto_banner.png') }}" class="step-image">
+</div>
+
+<div class="step">
+    <h3>Automatic Browser Notification</h3>
+    <p>
+        Along with the banner, the system sends a browser notification
+        to ensure the user notices the phishing threat immediately.
+    </p>
+    <img src="{{ url_for('static', filename='images/auto_notification.png') }}" class="step-image">
+</div>
+
+<div class="step">
+    <h3>Manual Detection – Phishing Result</h3>
+    <p>
+        Users can manually check a website using the Chrome extension popup.
+        If phishing is detected, the popup displays a warning with confidence score.
+    </p>
+    <img src="{{ url_for('static', filename='images/phishing.png') }}" class="step-image">
+</div>
+
+<div class="step">
+    <h3>Manual Detection – Legitimate Result</h3>
+    <p>
+        If the website is safe, the extension confirms it as legitimate
+        with a green indicator and confidence level.
+    </p>
+    <img src="{{ url_for('static', filename='images/legitimate.png') }}" class="step-image">
+</div>
+
+</div>
+
+<script>
+function toggleMenu(){
+    const s=document.getElementById("sidebar");
+    s.style.left=(s.style.left==="0px")?"-260px":"0px";
+}
+</script>
+
+</body>
+</html>
